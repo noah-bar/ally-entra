@@ -1,6 +1,6 @@
 node_modules
 coverage
-.DS_STORE
+.DS_Store
 .nyc_output
 .idea
 .vscode/
