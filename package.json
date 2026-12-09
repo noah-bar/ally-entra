@@ -19,7 +19,7 @@
     "typecheck": "tsc --noEmit",
     "pretest": "npm run lint && npm run typecheck",
     "clean": "del-cli build",
-    "copy:templates": "copyfiles \"stubs/**/*.stub\" build",
+    "copy:templates": "node -e \"require('node:fs').cpSync('stubs','build/stubs',{recursive:true,filter:(s)=>!/\\.ts$/.test(s)})\"",
     "build": "npm run clean && tsc && npm run copy:templates",
     "quick:test": "node --enable-source-maps --import=@poppinss/ts-exec bin/test.ts",
     "test": "c8 npm run quick:test",
@@ -27,26 +27,25 @@
   },
   "devDependencies": {
     "@adonisjs/ally": "^6.3.2",
-    "@adonisjs/assembler": "^8.6.0",
-    "@adonisjs/core": "^7.6.0",
+    "@adonisjs/assembler": "^8.6.2",
+    "@adonisjs/core": "^7.7.2",
     "@adonisjs/eslint-config": "^3.1.0",
     "@adonisjs/prettier-config": "^1.5.0",
     "@adonisjs/tsconfig": "^2.0.0",
     "@japa/assert": "^4.2.0",
     "@japa/runner": "^5.4.0",
     "@poppinss/ts-exec": "^1.5.1",
-    "@types/node": "^24.19.2",
+    "@types/node": "^24.19.4",
     "c8": "^12.0.0",
-    "copyfiles": "^2.4.1",
     "del-cli": "^8.0.1",
-    "eslint": "^10.14.0",
-    "prettier": "^3.9.10",
+    "eslint": "^10.16.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3"
   },
   "peerDependencies": {
     "@adonisjs/ally": "^6.3.2",
-    "@adonisjs/core": "^7.0.0",
-    "@adonisjs/assembler": "^8.0.0"
+    "@adonisjs/assembler": "^8.0.0",
+    "@adonisjs/core": "^7.0.0"
   },
   "author": "noah-bar",
   "license": "MIT",
@@ -67,7 +66,7 @@
     "access": "public"
   },
   "dependencies": {
-    "jose": "^6.2.15"
+    "jose": "^6.3.1"
   },
   "repository": {
     "type": "git",
